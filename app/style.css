@@ -1145,3 +1145,39 @@ footer > .grid {
     font-size: 12px;
   }
 }
+
+/* Keep all four homepage platforms together on laptop and desktop screens. */
+@media (min-width: 900px), (min-width: 761px) and (pointer: fine) {
+  .landing .platforms {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1.2vw, 16px);
+  }
+  .landing .platforms .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+    padding: clamp(12px, 1.35vw, 22px);
+    min-height: clamp(216px, 20vw, 350px);
+  }
+  .landing .platforms .card h3 {
+    font-size: clamp(17px, 1.72vw, 29px);
+    line-height: 1.1;
+    margin: 0 0 10px;
+  }
+  .landing .platforms .card p {
+    padding-right: 38px;
+    font-size: clamp(12px, 1.1vw, 16px);
+    line-height: 1.3;
+    min-height: 2.6em;
+    display: flex;
+    align-items: center;
+  }
+  .landing .platforms .card svg {
+    position: absolute;
+    bottom: clamp(12px, 1.35vw, 22px);
+    right: clamp(12px, 1.35vw, 22px);
+    width: clamp(29px, 2.6vw, 36px);
+    height: clamp(29px, 2.6vw, 36px);
+    padding: 6px;
+  }
+}
