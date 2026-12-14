@@ -181,8 +181,10 @@ h3 {
   transition: 0.25s;
 }
 .white {
-  background: white;
-  color: var(--ink);
+  background: transparent;
+  color: white;
+  border-color: white;
+  text-shadow: 0 1px 3px #00152e99;
 }
 .ghost {
   background: #00162b66;
