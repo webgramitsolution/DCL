@@ -75,7 +75,7 @@ function Values() {
 }
 function Purpose() {
   return (
-    <section className="wrap pad grid gap-8 md:grid-cols-3">
+    <section className="purpose wrap pad grid gap-8 md:grid-cols-3">
       <div>
         <small>Our purpose</small>
         <h2>
@@ -90,9 +90,14 @@ function Purpose() {
       </div>
       <div>
         <Target />
-        <h3>Our mission</h3>Study life under physical forces. Use those forces
-        in biotechnology devices. Develop and commercialise biodevices based on
-        original research.
+        <h3>Our mission</h3>
+        <ul>
+          <li>Study life under physical forces. </li>
+          <li>Use those forces in biotechnology devices. </li>
+          <li>
+            Develop and commercialise biodevices based on original research.
+          </li>
+        </ul>
       </div>
     </section>
   );
@@ -101,7 +106,7 @@ function Cards({ rows = false }: { rows?: boolean }) {
   return (
     <div
       className={
-        "wrap grid gap-4 pb-12 " +
+        "platforms wrap grid gap-4 pb-12 " +
         (rows ? "rows" : "sm:grid-cols-2 xl:grid-cols-4")
       }
     >
@@ -146,6 +151,7 @@ function Band({
       <Image src={"/" + img + ".webp"} alt="" fill unoptimized />
       <div className="wrap">
         <div>
+          <small className="mobile-research">Research &amp; Innovations</small>
           <h2>{title}</h2>
           <p>{body}</p>
           <Link className="btn white" href={to}>
@@ -158,7 +164,7 @@ function Band({
 }
 function Subjects() {
   return (
-    <section className="pale">
+    <section className="subjects pale">
       <div className="wrap pad">
         <small>Research applications</small>
         <h2>Across life sciences</h2>
@@ -193,7 +199,7 @@ function Subjects() {
 export default function Site({ i }: { i: number }) {
   const d = details[i - 4];
   return (
-    <main id="main">
+    <main id="main" className={i === 0 ? "landing" : undefined}>
       <Hero i={i} />
       {(i === 0 || i === 1) && (
         <>

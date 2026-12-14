@@ -21,21 +21,41 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ["Explore", 0, 1, 2, 8],
               ["Technologies", 4, 5, 6, 7],
               ["Connect", 9],
-            ].map(([title, ...ids]) => (
-              <div key={title}>
-                <strong>{title}</strong>
-                {ids.map((n) => (
-                  <Link key={n} href={url(+n)}>
-                    {pages[+n][1]}
-                  </Link>
-                ))}
-                {title === "Connect" && (
-                  <Link href="/contact?type=collaboration#form">
-                    Research collaboration
-                  </Link>
-                )}
-              </div>
-            ))}
+            ].map(([title, ...ids]) => {
+              const links = (
+                <>
+                  {" "}
+                  {ids.map((n) => (
+                    <Link key={n} href={url(+n)}>
+                      {pages[+n][1]}
+                    </Link>
+                  ))}
+                  {title === "Connect" && (
+                    <Link href="/contact?type=collaboration#form">
+                      Research collaboration
+                    </Link>
+                  )}
+                </>
+              );
+              return (
+                <div key={title}>
+                  <div className="footer-wide">
+                    <strong>{title}</strong>
+                    {links}
+                  </div>
+                  <details className="footer-fold">
+                    <summary>
+                      {title === "Explore"
+                        ? "Quick links"
+                        : title === "Technologies"
+                          ? "Our technologies"
+                          : "Contact us"}
+                    </summary>
+                    {links}
+                  </details>{" "}
+                </div>
+              );
+            })}
           </div>
           <div className="wrap fine">
             © {company} · Illustrative equipment, portraits and branding are

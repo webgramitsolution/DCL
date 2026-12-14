@@ -861,9 +861,15 @@ footer > .grid {
     top: 14% !important;
     object-position: 43% center;
   }
-  .home img[src="/7.webp"] {object-position: 63% center}
-  .home .controls > button {padding: 6px}
-  .home .controls {gap: 3px}
+  .home img[src="/7.webp"] {
+    object-position: 63% center;
+  }
+  .home .controls > button {
+    padding: 6px;
+  }
+  .home .controls {
+    gap: 3px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -885,5 +891,257 @@ footer > .grid {
   .values svg {
     width: clamp(24px, 7vw, 34px);
     height: clamp(24px, 7vw, 34px);
+  }
+}
+
+.footer-fold,
+.mobile-research {
+  display: none;
+}
+.purpose li {
+  display: inline;
+}
+@media (max-width: 760px) {
+  .landing h2 {
+    font-size: clamp(25px, 6.85vw, 36px);
+    line-height: 1.08;
+    font-weight: 850;
+    text-wrap: pretty;
+  }
+  .landing .pale + .split {
+    padding: 28px 0 18px;
+  }
+  .landing .pale + .split > div:first-child {
+    margin: 0 0 12px;
+  }
+  .landing .pale + .split p {
+    font-size: 14px;
+    line-height: 1.42;
+  }
+  .landing .platforms {
+    width: 93%;
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding-bottom: 24px;
+  }
+  .landing .card {
+    align-items: center;
+    padding: 18px 5.5%;
+    min-height: clamp(128px, 35vw, 195px);
+    border-radius: 13px;
+    background: #001c37;
+  }
+  .landing .card:before {
+    background:
+      linear-gradient(
+        90deg,
+        #01182ff5 0%,
+        #001b36ea 32%,
+        #00162c88 53%,
+        transparent 76%
+      ),
+      linear-gradient(0deg, #000a, transparent 38%);
+  }
+  .landing .card:nth-child(3):before {
+    background: linear-gradient(
+      90deg,
+      #280207fa,
+      #400009c9 42%,
+      transparent 85%
+    );
+  }
+  .landing .card:nth-child(4):before {
+    background: linear-gradient(90deg, #071a21, #08181de3 41%, transparent 82%);
+  }
+  .landing .card img {
+    width: 81% !important;
+    left: auto !important;
+    object-position: 50% center;
+  }
+  .landing .card:nth-child(3) img {
+    object-position: 37% center;
+  }
+  .landing .card > div {
+    width: 61%;
+  }
+  .landing .card h3 {
+    font-size: clamp(19px, 5.4vw, 28px);
+    margin: 0 0 7px;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .landing .card p {
+    font-size: clamp(13px, 3.55vw, 17px);
+    line-height: 1.28;
+    max-width: 20ch;
+  }
+  .landing .card svg {
+    position: absolute;
+    bottom: 13px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+  }
+  .landing .band {
+    padding: 39vw 0 30px;
+    background: linear-gradient(135deg, #073458, #021c3b);
+    border-radius: 18px 18px 0 0;
+  }
+  .landing .band:before {
+    background: none;
+  }
+  .landing .band img {
+    height: 53vw !important;
+    object-position: 62% 50%;
+    mask-image: linear-gradient(black 39%, transparent 100%);
+  }
+  .landing .mobile-research {
+    display: flex;
+    margin-bottom: 9px;
+  }
+  .landing .band p {
+    margin: 12px 0 0;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .landing .btn.white:not(.hero .btn) {
+    font-size: 14px;
+    padding: 12px 18px;
+  }
+  .landing .purpose {
+    width: 92%;
+    gap: 10px;
+    padding: 28px 0 20px;
+  }
+  .landing .purpose > div:first-child {
+    padding: 0 3% 7px;
+  }
+  .landing .purpose > div + div {
+    background: linear-gradient(110deg, #f7fafe, #edf3f8);
+    border-radius: 12px;
+    padding: 13px 12px 13px 17%;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .landing .purpose > div > svg {
+    position: absolute;
+    left: 4%;
+    top: 17px;
+    width: 10%;
+    height: auto;
+    max-width: 42px;
+  }
+  .landing .purpose h3 {
+    font-size: 18px;
+    margin: 0 0 5px;
+  }
+  .landing .purpose li {
+    display: list-item;
+    margin-left: 1.1em;
+    list-style: disc;
+  }
+  .landing .subjects {
+    background: white;
+  }
+  .landing .subjects .wrap {
+    width: 92%;
+    padding: 8px 0 25px;
+  }
+  .landing .subjects :is(small, h2) {
+    margin-left: 3%;
+  }
+  .landing .subjects .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 18px;
+  }
+  .landing .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 92px;
+    padding: 10px 4px;
+    background: linear-gradient(#fff, #f3f7fa);
+    font-size: clamp(11px, 3.2vw, 15px);
+    line-height: 1.16;
+    text-wrap: balance;
+    box-shadow: none;
+    border-radius: 10px;
+  }
+  .landing .tile svg {
+    width: 34px;
+    height: 34px;
+    margin: 0 0 6px;
+  }
+  .landing .tile:nth-child(3n + 2) svg {
+    color: #7154ba;
+  }
+  .landing .tile:nth-child(3n) svg {
+    color: #147f85;
+  }
+  .landing .cta {
+    padding: 24px 0;
+    background:
+      linear-gradient(90deg, #062752e6, #0c305850),
+      url(/mountain.webp) center/cover;
+  }
+  .landing .cta h2 {
+    max-width: 18ch;
+  }
+  footer {
+    padding-top: 22px;
+  }
+  footer > .grid {
+    display: block;
+  }
+  footer > .grid > .logo {
+    margin-bottom: 22px;
+  }
+  footer > .grid > div {
+    border-top: 1px solid #ffffff55;
+    padding: 0;
+  }
+  footer > .grid > div::before {
+    display: none;
+  }
+  .footer-wide {
+    display: none;
+  }
+  .footer-fold {
+    display: block;
+  }
+  .footer-fold summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 2px;
+    font-weight: 750;
+    font-size: 15px;
+  }
+  .footer-fold summary:after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-right: 1.5px solid;
+    border-bottom: 1.5px solid;
+    transform: rotate(45deg);
+    margin-right: 6px;
+  }
+  .footer-fold[open] summary:after {
+    transform: rotate(225deg);
+  }
+  footer .footer-fold a:not(.logo) {
+    margin: 0;
+    padding: 7px 2px;
+  }
+  .footer-fold[open] {
+    padding-bottom: 12px;
+  }
+  footer .fine {
+    margin-top: 0;
+    font-size: 12px;
   }
 }
