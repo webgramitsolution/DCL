@@ -93,9 +93,9 @@ function Purpose() {
         <h3>Our mission</h3>
         <ul>
           <li>Study life under physical forces. </li>
-          <li>Use those forces in biotechnology devices. </li>
+          <li>Use physical forces as tools in biotechnology. </li>
           <li>
-            Develop and commercialise biodevices based on original research.
+            Develop and commercialise biodevices based on our original research.
           </li>
         </ul>
       </div>
@@ -206,14 +206,14 @@ export default function Site({ i }: { i: number }) {
           <Intro
             tag="What DCL thinks and practices"
             title="Understanding the Forces That Shape Life."
-            body="Gravity, flow and other physical forces are fundamental to life. DCL explores how these forces can be used as bioengineering tools to develop biotechnology solutions."
+            body="Gravity shapes life on Earth. Each heartbeat drives blood through our vessels. At DCL, we study how gravity and flow affect living systems and use these physical forces to design biodevices."
             link={!i ? 1 : undefined}
           />
           {i === 1 && (
             <Band
               img="earth"
               title="The science of gravity, flow and life"
-              body="From the pull of gravity to blood moving through vessels, physical forces shape living systems. DCL investigates how to apply those forces through biodevices."
+              body="DCL explores how changes in physical conditions affect living cells. Our approach uses forces such as gravity and fluid shear stress without directly altering the chemical or biochemical processes of life."
               to="/research"
               label="Explore research"
             />
@@ -227,7 +227,7 @@ export default function Site({ i }: { i: number }) {
           <Band
             img="lab"
             title="From research to biodevices"
-            body="DCL plans, researches and manufactures devices for biotechnology applications."
+            body="Our team plans, researches and manufactures biodevices. For example, DCL Gravisolutions brings space biology research into an Earth-based laboratory with a tabletop clinostat. DCL Fluidics gives researchers a way to vary flow across a layer of cells."
             to="/team"
             label="Meet our team"
           />
@@ -242,14 +242,14 @@ export default function Site({ i }: { i: number }) {
                 ? "From Physical Forces to Biotechnology Solutions."
                 : "Innovative Platforms for Next-Generation Biotechnology."
             }
-            body="DCL develops bioengineering technologies based on original research in microgravity, fluid dynamics, blood preservation and avian embryology."
+            body={i === 3 ? "DCL builds devices that change the physical conditions around a sample or record how those conditions change over time. The clinostat changes a sample’s orientation. The flow chamber varies the shear stress on cells. Our avian equipment records four signals together, while our blood storage research examines how red blood cells change during preservation." : "Our work spans simulated microgravity, fluid shear stress, red blood cell storage and avian embryo monitoring."}
           />
           <Cards rows={i === 3} />
           {i === 3 && <Values />}
           <Band
             img="lab"
             title="Exploring the Frontiers of Life Science."
-            body="Explore how researchers study cells and tissues under changing physical conditions."
+            body={i === 3 ? "A single layer of cells, a three-dimensional tissue specimen and a developing embryo each call for a different way to study physical forces. Explore the research questions behind DCL’s devices." : "How do cells come together in reduced gravity? How do cells lining a blood vessel respond to flow? These questions guide our research."}
             to="/research"
             label="Explore our research"
           />
@@ -274,13 +274,13 @@ export default function Site({ i }: { i: number }) {
           </div>
           <Intro
             tag="Our research philosophy"
-            title="Using Physical Forces for Breakthroughs in Biotechnology."
-            body="We investigate physical changes in living systems, from the way cells associate in simulated microgravity to how a layer of cells responds to fluid flow."
+            title="Studying Life Under Physical Forces."
+            body="DCL studies how physical forces influence cells and tissues. Our 3D clinostat changes a sample’s orientation relative to gravity, while our parallel plate flow chamber lets researchers vary the shear stress on a layer of cells."
           />
           <Band
             img="earth"
             title="Microgravity research"
-            body={pages[4][3]}
+            body="Researchers study how cells associate in three dimensions and how nutrients reach cells in culture. Other areas of interest include recombinant protein production. It also gives researchers a way to study fluid physics, combustion and the behaviour of materials."
             to="/gravisolutions"
             label="Explore Gravisolutions"
           />
