@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.env*
+.inbox/
+.dcl-private-inquiries/
+*.tsbuildinfo
+next-env.d.ts
+*.log
