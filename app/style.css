@@ -28,36 +28,9 @@ header {
 header > .wrap {
   height: 78px;
 }
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  color: #002760;
-  line-height: 1.05;
-  font-weight: 850;
-  font-size: 15px;
-  align-self: center;
-}
-.logo b {
-  position: relative;
-  letter-spacing: -2px;
-  font-size: 37px;
-}
-.logo b:before {
-  content: "";
-  position: absolute;
-  border-top: 2px solid;
-  border-radius: 50%;
-  width: 32px;
-  height: 10px;
-  right: -3px;
-  top: -3px;
-  transform: rotate(-17deg);
-}
-.logo span {
-  border-left: 1px solid;
-  padding-left: 13px;
-}
+.logo { display: block; width: clamp(195px, 17vw, 224px); flex: none; align-self: center; }
+.logo img { width: 100%; height: auto; display: block; }
+footer .logo img { filter: brightness(0) invert(1); }
 nav {
   display: flex;
   gap: clamp(12px, 2vw, 44px);
@@ -561,16 +534,7 @@ input[hidden] {
   header > .wrap {
     height: 66px;
   }
-  .logo {
-    font-size: 12px;
-    gap: 9px;
-  }
-  .logo b {
-    font-size: 30px;
-  }
-  .logo span {
-    padding-left: 9px;
-  }
+  .logo { width: min(54vw, 186px); }
   .hero img,
   .band img {
     width: 100% !important;

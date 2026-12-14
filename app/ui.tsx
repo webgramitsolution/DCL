@@ -16,12 +16,7 @@ import { company, pages, url, platforms } from "./data";
 export function Logo() {
   return (
     <Link href="/" className="logo" aria-label={company + " home"}>
-      <b>DCL</b>
-      <span>
-        Dr. Chatterjees
-        <br />
-        Laboratories
-      </span>
+      <Image src="/dcl-logo.webp" alt={company} width={2048} height={686} unoptimized loading="eager" />
     </Link>
   );
 }
