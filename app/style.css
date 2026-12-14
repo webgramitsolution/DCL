@@ -865,3 +865,25 @@ footer > .grid {
   .home .controls > button {padding: 6px}
   .home .controls {gap: 3px}
 }
+
+@media (max-width: 760px) {
+  .wrap.values {
+    width: 98%;
+    grid-template-columns: 0.83fr 1.1fr 1fr 1.07fr;
+    padding-block: 16px;
+  }
+  .values > div {
+    min-width: 0;
+    padding: 0 1px;
+    gap: 8px;
+    font-size: clamp(9px, 2.72vw, 14px);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .values svg {
+    width: clamp(24px, 7vw, 34px);
+    height: clamp(24px, 7vw, 34px);
+  }
+}
