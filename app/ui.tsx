@@ -97,12 +97,18 @@ export function Header() {
     </header>
   );
 }
+const homeCopy = [
+  ["Engineering the Forces", "That Shape Life.", "We build devices to study how", "gravity and flow affect cells."],
+  ["How Cells Respond", "to Fluid Flow", "Our flow chamber lets researchers", "vary shear stress on a layer of cells."],
+  ["Tracking Development", "Inside the Egg", "Monitor heartbeat, oxygen, H₂S", "and eggshell temperature together."],
+] as const;
+
 export function Hero({ i }: { i: number }) {
   const [k, step] = useState(0),
     [auto, play] = useState(false),
     slides = [0, 5, 7],
     n = i || slides[k],
-    p = pages[n];
+    p = pages[n], copy = homeCopy[k];
   useEffect(() => {
     if (!i && !matchMedia("(prefers-reduced-motion: reduce)").matches)
       play(true);
@@ -130,8 +136,8 @@ export function Hero({ i }: { i: number }) {
       <div className="wrap">
         <div className="copy" key={n}>
           {!i && <small>{n ? p[1] : company}</small>}
-          <h1>{p[2]}</h1>
-          <p>{p[3]}</p>
+          <h1>{i ? p[2] : <>{copy[0]}<br />{copy[1]}</>}</h1>
+          <p>{i ? p[3] : <>{copy[2]}<br />{copy[3]}</>}</p>
           {(!i || platforms.includes(i)) && (
             <div className="flex flex-wrap gap-3 mt-6">
               <Link

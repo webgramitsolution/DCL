@@ -1145,3 +1145,27 @@ footer > .grid {
     padding: 6px;
   }
 }
+
+/* Intentional phrase breaks for every homepage slide, with room for font scaling. */
+.home h1 {
+  font-size: min(4vw, 62px);
+  text-wrap: wrap;
+}
+.home p {
+  max-width: none;
+  font-size: clamp(17px, 1.48vw, 23px);
+  text-wrap: wrap;
+}
+.home .copy > div {min-height: 48px}
+@media (min-width:761px) and (max-width:1000px) {
+  .home .copy > div {flex-wrap:nowrap}
+  .home .btn {font-size:13px;padding:12px 14px;gap:8px}
+}
+@media (max-width:760px) {
+  .home .wrap {min-height:clamp(385px,99vw,535px);align-items:center}
+  .home small {width:68%;min-height:2.8em}
+  .home h1 {width:90%;font-size:min(6.25vw,42px);line-height:1.13}
+  .home p {width:88%;font-size:min(3.75vw,18px);line-height:1.46}
+  .home:after {background:linear-gradient(90deg,#00172df7,#001832cf 47%,#00183285 65%,transparent 87%)}
+  .home .copy > div {margin-top:22px}
+}
