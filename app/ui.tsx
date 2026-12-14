@@ -131,10 +131,31 @@ export function Hero({ i }: { i: number }) {
         if (!(e.target as HTMLElement).closest(".controls")) play(false);
       }}
     >
-      <Image key={n} src={"/" + n + ".webp"} alt="" fill unoptimized priority />
+      <picture className="contents" key={n}>
+        {!i && !k && <source media="(max-width: 760px)" srcSet="/7.webp" />}
+        <Image
+          src={"/" + n + ".webp"}
+          alt=""
+          fill
+          unoptimized
+          loading="eager"
+          fetchPriority="high"
+        />
+      </picture>
       <div className="wrap">
         <div className="copy" key={n}>
-          {!i && <small>{n ? p[1] : company}</small>}
+          {!i && (
+            <small>
+              {n ? (
+                p[1]
+              ) : (
+                <span>
+                  {company}
+                  <span className="min-[761px]:hidden"> (DCL)</span>
+                </span>
+              )}
+            </small>
+          )}
           <h1>{p[2]}</h1>
           <p>{p[3]}</p>
           {(!i || platforms.includes(i)) && (
