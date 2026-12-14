@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { fields, fieldUrl, researchNav } from "./fields";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -36,7 +37,11 @@ export function Header() {
       {[1, 2, 3, 8, 9].map((i) => (
         <div className="relative flex items-center" key={i}>
           <Link
-            aria-current={path === url(i) ? "page" : undefined}
+            aria-current={
+              path === url(i) || (i === 2 && path.startsWith("/research/"))
+                ? "page"
+                : undefined
+            }
             href={url(i)}
           >
             {pages[i][1]}
@@ -46,14 +51,22 @@ export function Header() {
               <summary aria-label={"More " + pages[i][1]}>
                 <ChevronDown size={16} />
               </summary>
-              <aside>
-                {(i === 1 ? [1, 8] : i === 2 ? [2, 4, 5, 6, 7] : platforms).map(
-                  (n) => (
-                    <Link key={n} href={url(n)}>
-                      {pages[n][1]}
+              <aside className={i === 2 ? "research-menu" : undefined}>
+                {(i === 1 ? [1, 8] : i === 2 ? [2] : platforms).map((n) => (
+                  <Link key={n} href={url(n)}>
+                    {i === 2 ? "Research Overview" : pages[n][1]}
+                  </Link>
+                ))}
+                {i === 2 &&
+                  researchNav.map((j) => (
+                    <Link
+                      key={j}
+                      href={fieldUrl(j)}
+                      aria-current={path === fieldUrl(j) ? "page" : undefined}
+                    >
+                      {fields[j][1]}
                     </Link>
-                  ),
-                )}
+                  ))}
                 {i === 2 && (
                   <Link href="/contact?type=collaboration#form">
                     Collaborate
@@ -195,7 +208,14 @@ export function Hero({ i }: { i: number }) {
         if (!(e.target as HTMLElement).closest(".controls")) play(false);
       }}
     >
-      <Image key={n} src={([0,5,7].includes(n) ? "/hero-" : "/") + n + ".webp"} alt="" fill unoptimized priority />
+      <Image
+        key={n}
+        src={([0, 5, 7].includes(n) ? "/hero-" : "/") + n + ".webp"}
+        alt=""
+        fill
+        unoptimized
+        priority
+      />
       <div className="wrap">
         <div className="copy" key={n}>
           {!i && <small>{n ? p[1] : company}</small>}

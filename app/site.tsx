@@ -1,3 +1,5 @@
+import { Research, TechIndex, Technology } from "./science";
+import { fieldUrl } from "./fields";
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
@@ -181,11 +183,7 @@ function Subjects() {
               Egg,
             ][j];
             return (
-              <Link
-                className="tile"
-                key={s}
-                href={j === 7 ? "/avian" : "/gravisolutions#applications"}
-              >
+              <Link className="tile" key={s} href={fieldUrl(j + 1)}>
                 <Icon />
                 {s}
               </Link>
@@ -233,7 +231,7 @@ export default function Site({ i }: { i: number }) {
           />
         </>
       )}
-      {(i === 0 || i === 3) && (
+      {i === 0 && (
         <>
           <Intro
             tag={i ? "Our approach" : "Our technologies"}
@@ -242,14 +240,14 @@ export default function Site({ i }: { i: number }) {
                 ? "From Physical Forces to Biotechnology Solutions."
                 : "Innovative Platforms for Next-Generation Biotechnology."
             }
-            body={i === 3 ? "DCL builds devices that change the physical conditions around a sample or record how those conditions change over time. The clinostat changes a sample’s orientation. The flow chamber varies the shear stress on cells. Our avian equipment records four signals together, while our blood storage research examines how red blood cells change during preservation." : "Our work spans simulated microgravity, fluid shear stress, red blood cell storage and avian embryo monitoring."}
+            body="Our work spans simulated microgravity, fluid shear stress, red blood cell storage and avian embryo monitoring."
           />
-          <Cards rows={i === 3} />
-          {i === 3 && <Values />}
+          <Cards />
+
           <Band
             img="lab"
             title="Exploring the Frontiers of Life Science."
-            body={i === 3 ? "A single layer of cells, a three-dimensional tissue specimen and a developing embryo each call for a different way to study physical forces. Explore the research questions behind DCL’s devices." : "How do cells come together in reduced gravity? How do cells lining a blood vessel respond to flow? These questions guide our research."}
+            body="How do cells come together in reduced gravity? How do cells lining a blood vessel respond to flow? These questions guide our research."
             to="/research"
             label="Explore our research"
           />
@@ -261,70 +259,9 @@ export default function Site({ i }: { i: number }) {
           <Subjects />
         </>
       )}
-      {i === 2 && (
-        <>
-          <div className="pale">
-            <div className="research-links wrap flex gap-5 overflow-auto py-5 whitespace-nowrap font-bold">
-              {platforms.map((j) => (
-                <Link key={j} href={url(j)}>
-                  {pages[j][1]}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <Intro
-            tag="Our research philosophy"
-            title="Studying Life Under Physical Forces."
-            body="DCL studies how physical forces influence cells and tissues. Our 3D clinostat changes a sample’s orientation relative to gravity, while our parallel plate flow chamber lets researchers vary the shear stress on a layer of cells."
-          />
-          <Band
-            img="earth"
-            title="Microgravity research"
-            body="Researchers study how cells associate in three dimensions and how nutrients reach cells in culture. Other areas of interest include recombinant protein production. It also gives researchers a way to study fluid physics, combustion and the behaviour of materials."
-            to="/gravisolutions"
-            label="Explore Gravisolutions"
-          />
-          <Subjects />
-          <Cards />
-        </>
-      )}
-      {d && (
-        <>
-          <Intro tag="About the research" title={d[0]} body={d[1]} />
-          <section id="model" className="pale">
-            <div className="wrap split pad">
-              <Model i={i} />
-              <div>
-                <small>How it works</small>
-                <h2>{d[2]}</h2>
-                <p>{d[3]}</p>
-              </div>
-            </div>
-          </section>
-          <section className="wrap pad" id="applications">
-            <small>Research focus</small>
-            <h2>{d[4]}</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-              {d[5].map((s, j) => {
-                const Icon = [Microscope, Dna, HeartPulse, Atom][j % 4];
-                return (
-                  <div className="tile" key={s}>
-                    <Icon />
-                    {s}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-          <Band
-            img={i === 4 ? "lab" : i}
-            title={d[6]}
-            body={d[7]}
-            to="/technologies"
-            label="All technologies"
-          />
-        </>
-      )}
+      {i === 2 && <Research />}
+      {i === 3 && <TechIndex />}
+      {d && <Technology i={i} />}
       {i === 8 && (
         <section className="wrap pad grid gap-5">
           {team.map(({ name, role, bio }, j) => (
