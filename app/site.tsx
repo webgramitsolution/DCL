@@ -357,18 +357,6 @@ export default function Site({ i }: { i: number }) {
           <Form />
         </Suspense>
       )}
-      <section className="cta">
-        <div className="wrap flex flex-wrap items-center justify-between gap-5">
-          <h2>
-            {i === 9
-              ? "Collaborate with DCL"
-              : "Let’s advance biotechnology together."}
-          </h2>
-          <Link className="btn white" href="/contact?type=collaboration#form">
-            Discuss a collaboration →
-          </Link>
-        </div>
-      </section>
     </main>
   );
 }

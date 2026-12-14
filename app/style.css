@@ -73,7 +73,6 @@ aside a {
 .hero,
 .band,
 .card,
-.cta,
 footer {
   background: var(--navy);
   color: white;
@@ -372,15 +371,6 @@ form {
 }
 a.tile:hover {
   border-color: #276ec5;
-}
-.cta {
-  padding: 46px 0;
-  background:
-    linear-gradient(90deg, #002559ef, #0a377775),
-    url(/mountain.webp) center/cover;
-}
-.cta h2 {
-  font-size: clamp(26px, 2vw, 36px);
 }
 footer {
   padding-top: 44px;
@@ -1033,15 +1023,6 @@ footer > .grid {
   :is(.landing,.inner) .tile:nth-child(3n) svg {
     color: #147f85;
   }
-  :is(.landing,.inner) .cta {
-    padding: 24px 0;
-    background:
-      linear-gradient(90deg, #062752e6, #0c305850),
-      url(/mountain.webp) center/cover;
-  }
-  :is(.landing,.inner) .cta h2 {
-    max-width: 18ch;
-  }
   footer {
     padding-top: 22px;
   }
@@ -1214,4 +1195,34 @@ footer > .grid {
   .inner form label{grid-column:1/-1;min-width:0}
   .inner form :is(input,textarea,select){font-size:16px;max-width:100%}
   .inner form button{width:100%}
+}
+
+/* Single row for research applications on Home and Research. */
+main .subjects .wrap .grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(6px, .8vw, 12px);
+}
+.subjects .grid .tile {
+  padding: 16px 4px;
+  font-size: clamp(11px, 1.12vw, 14px);
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 799px) {
+  main .subjects .wrap .grid {
+    grid-template-columns: repeat(8, minmax(104px, 1fr));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 9px;
+    scrollbar-width: thin;
+    scrollbar-color: #6888ad #e4edf6;
+  }
+  .subjects .grid .tile {
+    scroll-snap-align: start;
+    font-size: 13px;
+    padding-block: 12px;
+    outline-offset: -3px;
+  }
 }
