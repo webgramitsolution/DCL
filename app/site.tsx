@@ -199,7 +199,7 @@ function Subjects() {
 export default function Site({ i }: { i: number }) {
   const d = details[i - 4];
   return (
-    <main id="main" className={i === 0 ? "landing" : undefined}>
+    <main id="main" className={i === 0 ? "landing" : "inner"}>
       <Hero i={i} />
       {(i === 0 || i === 1) && (
         <>
@@ -264,7 +264,7 @@ export default function Site({ i }: { i: number }) {
       {i === 2 && (
         <>
           <div className="pale">
-            <div className="wrap flex gap-5 overflow-auto py-5 whitespace-nowrap font-bold">
+            <div className="research-links wrap flex gap-5 overflow-auto py-5 whitespace-nowrap font-bold">
               {platforms.map((j) => (
                 <Link key={j} href={url(j)}>
                   {pages[j][1]}

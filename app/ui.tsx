@@ -195,7 +195,7 @@ export function Hero({ i }: { i: number }) {
         if (!(e.target as HTMLElement).closest(".controls")) play(false);
       }}
     >
-      <Image key={n} src={"/" + n + ".webp"} alt="" fill unoptimized priority />
+      <Image key={n} src={([0,5,7].includes(n) ? "/hero-" : "/") + n + ".webp"} alt="" fill unoptimized priority />
       <div className="wrap">
         <div className="copy" key={n}>
           {!i && <small>{n ? p[1] : company}</small>}
