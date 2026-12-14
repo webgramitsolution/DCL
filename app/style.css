@@ -482,19 +482,6 @@ input[hidden] {
   nav {
     display: none;
   }
-  nav.shown {
-    display: grid;
-    position: absolute;
-    top: 100%;
-    background: white;
-    width: 100%;
-    left: 0;
-    padding: 20px 6%;
-    box-shadow: 0 20px 30px #00142a33;
-    font-size: 16px;
-    max-height: 80dvh;
-    overflow: auto;
-  }
   nav > div {
     justify-content: space-between;
     flex-wrap: wrap;
@@ -1168,4 +1155,26 @@ footer > .grid {
   .home p {width:88%;font-size:min(3.75vw,18px);line-height:1.46}
   .home:after {background:linear-gradient(90deg,#00172df7,#001832cf 47%,#00183285 65%,transparent 87%)}
   .home .copy > div {margin-top:22px}
+}
+
+@media (max-width:1050px) {
+  header .mobile {order:-1;margin-left:-9px;margin-right:10px}
+  header>.wrap {justify-content:flex-start}
+  html:has(#mobile-menu[open]),body:has(#mobile-menu[open]) {overflow:hidden}
+  #mobile-menu {position:fixed;inset:0 auto 0 0;margin:0;border:0;width:min(88vw,370px);max-width:none;height:100vh;height:100dvh;max-height:none;padding:0 20px max(24px,env(safe-area-inset-bottom));background:white;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+  #mobile-menu::backdrop {background:rgba(0,18,43,.56)}
+  .drawer-head {display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #cfdeee}
+  .drawer-head button {margin-right:-8px}
+  .drawer-head .logo {width:min(52vw,185px)}
+  #mobile-menu nav {display:block;font-size:15px}
+  .drawer-home,#mobile-menu nav>div {display:block;border-bottom:1px solid #e1e9f3}
+  .drawer-home,#mobile-menu nav>div>a {display:block;padding:17px 0;font-size:15px;font-weight:750;width:calc(100% - 41px)}
+  #mobile-menu summary {position:absolute;top:6px;right:-4px;padding:14px}
+  #mobile-menu details[open] svg {transform:rotate(180deg)}
+  #mobile-menu aside {background:#f2f7fd;padding:4px 7px;margin-bottom:12px;font-size:14px;font-weight:600}
+  #mobile-menu [aria-current] {text-decoration:none;color:#005caa}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #mobile-menu[open] {animation:drawer-enter .24s ease-out}
+  @keyframes drawer-enter {from{transform:translateX(-100%)}to{transform:translateX(0)}}
 }

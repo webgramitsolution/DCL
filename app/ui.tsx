@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -16,14 +16,58 @@ import { company, pages, url, platforms } from "./data";
 export function Logo() {
   return (
     <Link href="/" className="logo" aria-label={company + " home"}>
-      <Image src="/dcl-logo.webp" alt={company} width={2048} height={686} unoptimized loading="eager" />
+      <Image
+        src="/dcl-logo.webp"
+        alt={company}
+        width={2048}
+        height={686}
+        unoptimized
+        loading="eager"
+      />
     </Link>
   );
 }
 export function Header() {
   const path = usePathname(),
     [open, set] = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const navigation = (
+    <nav aria-label="Main navigation">
+      {[1, 2, 3, 8, 9].map((i) => (
+        <div className="relative flex items-center" key={i}>
+          <Link
+            aria-current={path === url(i) ? "page" : undefined}
+            href={url(i)}
+          >
+            {pages[i][1]}
+          </Link>
+          {i < 4 && (
+            <details name="navigation">
+              <summary aria-label={"More " + pages[i][1]}>
+                <ChevronDown size={16} />
+              </summary>
+              <aside>
+                {(i === 1 ? [1, 8] : i === 2 ? [2, 4, 5, 6, 7] : platforms).map(
+                  (n) => (
+                    <Link key={n} href={url(n)}>
+                      {pages[n][1]}
+                    </Link>
+                  ),
+                )}
+                {i === 2 && (
+                  <Link href="/contact?type=collaboration#form">
+                    Collaborate
+                  </Link>
+                )}
+              </aside>
+            </details>
+          )}
+        </div>
+      ))}
+    </nav>
+  );
   function close() {
+    drawer.current?.close();
     set(false);
     document
       .querySelectorAll("header details")
@@ -31,12 +75,17 @@ export function Header() {
   }
   useEffect(() => {
     close();
+    const desktop = matchMedia("(min-width: 1051px)");
+    desktop.addEventListener("change", close);
     function outside(e: Event) {
       if (!e.composedPath().includes(document.querySelector("header")!))
         close();
     }
     document.addEventListener("click", outside);
-    return () => document.removeEventListener("click", outside);
+    return () => {
+      document.removeEventListener("click", outside);
+      desktop.removeEventListener("change", close);
+    };
   }, [path]);
   return (
     <header
@@ -49,58 +98,71 @@ export function Header() {
     >
       <div className="wrap flex items-center justify-between">
         <Logo />
-        <nav className={open ? "shown" : ""}>
-          {[1, 2, 3, 8, 9].map((i) => (
-            <div className="relative flex items-center" key={i}>
-              <Link
-                aria-current={path === url(i) ? "page" : undefined}
-                href={url(i)}
-              >
-                {pages[i][1]}
-              </Link>
-              {i < 4 && (
-                <details name="navigation">
-                  <summary aria-label={"More " + pages[i][1]}>
-                    <ChevronDown size={16} />
-                  </summary>
-                  <aside>
-                    {(i === 1
-                      ? [1, 8]
-                      : i === 2
-                        ? [2, 4, 5, 6, 7]
-                        : platforms
-                    ).map((n) => (
-                      <Link key={n} href={url(n)}>
-                        {pages[n][1]}
-                      </Link>
-                    ))}
-                    {i === 2 && (
-                      <Link href="/contact?type=collaboration#form">
-                        Collaborate
-                      </Link>
-                    )}
-                  </aside>
-                </details>
-              )}
-            </div>
-          ))}
-        </nav>
+        {navigation}
         <button
           className="mobile"
           aria-label="Menu"
           aria-expanded={open}
-          onClick={() => set(!open)}
+          aria-controls="mobile-menu"
+          aria-haspopup="dialog"
+          onClick={() => {
+            drawer.current?.showModal();
+            set(true);
+          }}
         >
-          {open ? <X /> : <Menu />}
+          <Menu />
         </button>
       </div>
+      <dialog
+        id="mobile-menu"
+        ref={drawer}
+        aria-label="Site menu"
+        onCancel={close}
+        onClick={(e) => {
+          if (
+            e.target === e.currentTarget &&
+            e.clientX >= e.currentTarget.getBoundingClientRect().right
+          )
+            close();
+        }}
+      >
+        <div className="drawer-head">
+          <Logo />
+          <button aria-label="Close menu" onClick={close}>
+            <X />
+          </button>
+        </div>
+        <Link
+          className="drawer-home"
+          href="/"
+          aria-current={path === "/" ? "page" : undefined}
+        >
+          Home
+        </Link>
+        {open && navigation}
+      </dialog>
     </header>
   );
 }
 const homeCopy = [
-  ["Engineering the Forces", "That Shape Life.", "We build devices to study how", "gravity and flow affect cells."],
-  ["How Cells Respond", "to Fluid Flow", "Our flow chamber lets researchers", "vary shear stress on a layer of cells."],
-  ["Tracking Development", "Inside the Egg", "Monitor heartbeat, oxygen, H₂S", "and eggshell temperature together."],
+  [
+    "Engineering the Forces",
+    "That Shape Life.",
+    "We build devices to study how",
+    "gravity and flow affect cells.",
+  ],
+  [
+    "How Cells Respond",
+    "to Fluid Flow",
+    "Our flow chamber lets researchers",
+    "vary shear stress on a layer of cells.",
+  ],
+  [
+    "Tracking Development",
+    "Inside the Egg",
+    "Monitor heartbeat, oxygen, H₂S",
+    "and eggshell temperature together.",
+  ],
 ] as const;
 
 export function Hero({ i }: { i: number }) {
@@ -108,7 +170,8 @@ export function Hero({ i }: { i: number }) {
     [auto, play] = useState(false),
     slides = [0, 5, 7],
     n = i || slides[k],
-    p = pages[n], copy = homeCopy[k];
+    p = pages[n],
+    copy = homeCopy[k];
   useEffect(() => {
     if (!i && !matchMedia("(prefers-reduced-motion: reduce)").matches)
       play(true);
@@ -136,8 +199,28 @@ export function Hero({ i }: { i: number }) {
       <div className="wrap">
         <div className="copy" key={n}>
           {!i && <small>{n ? p[1] : company}</small>}
-          <h1>{i ? p[2] : <>{copy[0]}<br />{copy[1]}</>}</h1>
-          <p>{i ? p[3] : <>{copy[2]}<br />{copy[3]}</>}</p>
+          <h1>
+            {i ? (
+              p[2]
+            ) : (
+              <>
+                {copy[0]}
+                <br />
+                {copy[1]}
+              </>
+            )}
+          </h1>
+          <p>
+            {i ? (
+              p[3]
+            ) : (
+              <>
+                {copy[2]}
+                <br />
+                {copy[3]}
+              </>
+            )}
+          </p>
           {(!i || platforms.includes(i)) && (
             <div className="flex flex-wrap gap-3 mt-6">
               <Link
