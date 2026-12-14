@@ -1158,8 +1158,6 @@ footer > .grid {
 }
 
 @media (max-width:1050px) {
-  header .mobile {order:-1;margin-left:-9px;margin-right:10px}
-  header>.wrap {justify-content:flex-start}
   html:has(#mobile-menu[open]),body:has(#mobile-menu[open]) {overflow:hidden}
   #mobile-menu {position:fixed;inset:0 auto 0 0;margin:0;border:0;width:min(88vw,370px);max-width:none;height:100vh;height:100dvh;max-height:none;padding:0 20px max(24px,env(safe-area-inset-bottom));background:white;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
   #mobile-menu::backdrop {background:rgba(0,18,43,.56)}
