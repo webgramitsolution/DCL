@@ -671,7 +671,7 @@ footer > .grid {
   footer > .grid > div {
     position: relative;
   }
-  footer > .grid > div::before {
+  footer > .grid > div + div::before {
     content: "";
     position: absolute;
     inset: 0 auto 0 -1rem;

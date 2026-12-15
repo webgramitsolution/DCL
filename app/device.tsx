@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Download,
   Users,
   FlaskConical,
   RefreshCw,
@@ -219,13 +218,6 @@ export default function Device({ i }: { i: number }) {
             >
               Request Information <ArrowRight />
             </Link>
-            <a
-              className="btn white"
-              download
-              href={"/technology/" + p[0] + ".pdf"}
-            >
-              Download Brochure <Download />
-            </a>
           </div>
         </div>
       </section>

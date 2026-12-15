@@ -434,7 +434,9 @@ body:has(.device-dialog[open]) {
 }
 @media (max-width: 760px) {
   .device .device-hero {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
     padding: 0 0 24px;
   }
   .device-hero > .art,
@@ -444,6 +446,12 @@ body:has(.device-dialog[open]) {
     inset: auto;
     transform: none;
     mask-image: linear-gradient(black 78%, transparent);
+  }
+  .device .device-hero > .art {
+    width: max(100%, 630px);
+    height: 305px;
+    flex: none;
+    mask-image: linear-gradient(black 76%, transparent);
   }
   .device-hero h1,
   .device-hero p {
@@ -459,7 +467,7 @@ body:has(.device-dialog[open]) {
     flex: 1;
     padding: 11px 3px;
     white-space: normal;
-    font-size: clamp(11px, 3vw, 14px);
+    font-size: 14px;
     gap: 4px;
   }
   .device-pair,
