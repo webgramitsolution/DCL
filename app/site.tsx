@@ -1,10 +1,13 @@
-import { Research, TechIndex, Technology } from "./science";
+import { Research, TechIndex } from "./science";
 import { fieldUrl } from "./fields";
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
 import {
   ArrowRight,
+  Users,
+  Cpu,
+  Ribbon,
   FlaskConical,
   Settings,
   Layers,
@@ -12,17 +15,15 @@ import {
   Target,
   Eye,
   Dna,
-  Microscope,
   Orbit,
   Pill,
   HeartPulse,
-  Atom,
   Network,
   Egg,
 } from "lucide-react";
 import { Hero } from "./ui";
 import Form from "./form";
-import Model from "./model";
+import Device from "./device";
 import { platforms, pages, url, topics, details } from "./data";
 import team from "./team.json";
 function Intro({
@@ -75,64 +76,172 @@ function Values() {
     </div>
   );
 }
-function Purpose() {
+function Purpose({ about = false }: { about?: boolean }) {
   return (
-    <section className="purpose wrap pad grid gap-8 md:grid-cols-3">
-      <div>
-        <small>Our purpose</small>
-        <h2>
-          A clear vision.
-          <br />A focused mission.
-        </h2>
-      </div>
+    <section
+      className={
+        "purpose wrap pad grid gap-8 " +
+        (about ? "about-purpose pale" : "md:grid-cols-3")
+      }
+    >
+      {!about && (
+        <div>
+          <small>Our purpose</small>
+          <h2>
+            A Clear Vision.
+            <br />A Focused Mission.
+          </h2>
+        </div>
+      )}
       <div>
         <Eye />
-        <h3>Our vision</h3>Transformation of original research into sustainable
+        <h3>Our Vision</h3>Transformation of original research into sustainable
         actions.
       </div>
       <div>
         <Target />
-        <h3>Our mission</h3>
+        <h3>Our Mission</h3>
         <ul>
-          <li>Study life under physical forces. </li>
-          <li>Use physical forces as tools in biotechnology. </li>
+          <li>Studying life under physical forces. </li>
+          <li>Using physical forces as biotechnological devices. </li>
           <li>
-            Develop and commercialise biodevices based on our original research.
+            Development and commercialization of biodevices based on original
+            research outputs.
           </li>
         </ul>
       </div>
     </section>
   );
 }
-function Cards({ rows = false }: { rows?: boolean }) {
+function Cards() {
   return (
-    <div
-      className={
-        "platforms wrap grid gap-4 pb-12 " +
-        (rows ? "rows" : "sm:grid-cols-2 xl:grid-cols-4")
-      }
-    >
+    <div className="platforms wrap grid gap-4 pb-12 sm:grid-cols-2 xl:grid-cols-4">
       {platforms.map((j) => (
         <Link href={url(j)} className="card" key={j}>
           <Image src={"/" + j + ".webp"} alt="" fill unoptimized />
           <div>
-            {rows && <small>0{j - 3} / Technology</small>}
-            <h3>{pages[j][1]}</h3>
+            <h3>
+              DCL <span>{pages[j][1].slice(4)}</span>
+            </h3>
             <p>
-              {rows
-                ? pages[j][3]
-                : [
-                    "Simulated microgravity",
-                    "The science of flow",
-                    "Red blood cell preservation",
-                    "Embryo monitoring",
-                  ][j - 4]}
+              {
+                [
+                  "Simulating microgravity with a 3D clinostat.",
+                  "Exploring life through the science of flow.",
+                  "Studying red blood cell preservation.",
+                  "Monitoring avian embryo development.",
+                ][j - 4]
+              }
             </p>
           </div>
           <ArrowRight />
         </Link>
       ))}
     </div>
+  );
+}
+function About() {
+  const areas = [
+    [
+      "Life Sciences Research",
+      "Exploring how physical forces affect living systems.",
+      8,
+    ],
+    [
+      "Biodevice Development",
+      "Designing and manufacturing devices for research.",
+      9,
+    ],
+    [
+      "Applied Biotechnology",
+      "Applying research on flow and gravity to cell studies.",
+      2,
+    ],
+    [
+      "Sustainable Solutions",
+      "Exploring physical approaches to blood preservation.",
+      6,
+    ],
+  ] as const;
+  return (
+    <>
+      <Intro
+        tag="Our philosophy"
+        title="What DCL Thinks and Practices"
+        body="DCL explores how physical forces can serve as bioengineering tools. As a research-based biotechnology start-up, we study how changes in physical conditions affect living systems without directly altering their chemical or biochemical processes."
+      />
+      <section className="pale">
+        <div className="wrap approach">
+          <Image
+            src="/earth.webp"
+            alt="Earth from orbit"
+            width={800}
+            height={340}
+            unoptimized
+          />
+          <div>
+            <small>Our approach</small>
+            <h2>The Science of Gravity, Flow and Life</h2>
+            <p>
+              Gravity shapes life on Earth. With every heartbeat, blood flows
+              through vessels and exerts a force on the cells that line them. At
+              DCL, we design biodevices to study how cells respond to changes in
+              gravity and flow.
+            </p>
+          </div>
+        </div>
+      </section>
+      <Purpose about />
+      <section className="wrap core">
+        <small>Our core focus areas</small>
+        <h2>From Fundamental Research to Real-World Solutions</h2>
+        <div className="field-grid">
+          {areas.map(([title, body, n], i) => {
+            const Icon = [FlaskConical, Cpu, Layers, Leaf][i];
+            return (
+              <article key={title}>
+                <Image
+                  src={"/" + n + ".webp"}
+                  alt=""
+                  width={460}
+                  height={200}
+                  unoptimized
+                />
+                <div className="field-text">
+                  <Icon />
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+      <section className="s-feature">
+        <div className="study-photo about-lab" />
+        <div className="wrap">
+          <div>
+            <small>Research-driven. Application-focused.</small>
+            <h2>A Platform for Biotechnology Innovation</h2>
+            <p>
+              Our team turns research questions into laboratory tools, from a
+              tabletop clinostat for simulated microgravity to a flow chamber
+              for studying cells.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="wrap meet pale">
+        <Users size={42} />
+        <div>
+          <h3>Meet the Minds Behind DCL</h3>
+          <p>Get to know the scientists and researchers behind our work.</p>
+        </div>
+        <Link className="btn" href={url(8)}>
+          Meet Our Team <ArrowRight size={18} />
+        </Link>
+      </section>
+    </>
   );
 }
 function Band({
@@ -169,17 +278,17 @@ function Subjects() {
     <section className="subjects pale">
       <div className="wrap pad">
         <small>Research applications</small>
-        <h2>Across life sciences</h2>
+        <h2>Broad Impact Across Life Sciences.</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3 mt-6">
           {topics.map((s, j) => {
             const Icon = [
-              Dna,
+              Ribbon,
               Network,
               Layers,
               Pill,
               Orbit,
               HeartPulse,
-              Atom,
+              Dna,
               Egg,
             ][j];
             return (
@@ -197,50 +306,32 @@ function Subjects() {
 export default function Site({ i }: { i: number }) {
   const d = details[i - 4];
   return (
-    <main id="main" className={i === 0 ? "landing" : "inner"}>
-      <Hero i={i} />
-      {(i === 0 || i === 1) && (
+    <main
+      id="main"
+      className={
+        [
+          "landing overview",
+          "inner overview about-page",
+          "inner overview research-page",
+          "inner overview tech-page",
+        ][i] || "inner"
+      }
+    >
+      {d ? <Device i={i}/> : <Hero i={i} />}
+      {i === 1 && <About />}
+      {i === 0 && (
         <>
           <Intro
             tag="What DCL thinks and practices"
             title="Understanding the Forces That Shape Life."
-            body="Gravity shapes life on Earth. Each heartbeat drives blood through our vessels. At DCL, we study how gravity and flow affect living systems and use these physical forces to design biodevices."
-            link={!i ? 1 : undefined}
+            body="Gravity and flow shape life. DCL studies how these forces affect living systems and uses them to develop non-chemical approaches to biotechnology."
+            link={1}
           />
-          {i === 1 && (
-            <Band
-              img="earth"
-              title="The science of gravity, flow and life"
-              body="DCL explores how changes in physical conditions affect living cells. Our approach uses forces such as gravity and fluid shear stress without directly altering the chemical or biochemical processes of life."
-              to="/research"
-              label="Explore research"
-            />
-          )}
           <Values />
-        </>
-      )}
-      {i === 1 && (
-        <>
-          <Purpose />
-          <Band
-            img="lab"
-            title="From research to biodevices"
-            body="Our team plans, researches and manufactures biodevices. For example, DCL Gravisolutions brings space biology research into an Earth-based laboratory with a tabletop clinostat. DCL Fluidics gives researchers a way to vary flow across a layer of cells."
-            to="/team"
-            label="Meet our team"
-          />
-        </>
-      )}
-      {i === 0 && (
-        <>
           <Intro
-            tag={i ? "Our approach" : "Our technologies"}
-            title={
-              i
-                ? "From Physical Forces to Biotechnology Solutions."
-                : "Innovative Platforms for Next-Generation Biotechnology."
-            }
-            body="Our work spans simulated microgravity, fluid shear stress, red blood cell storage and avian embryo monitoring."
+            tag="Our technologies"
+            title="Innovative Platforms for Next‑Generation Biotechnology."
+            body="DCL develops bioengineering technologies based on original research in microgravity, fluid dynamics, blood preservation and avian embryology."
           />
           <Cards />
 
@@ -251,17 +342,12 @@ export default function Site({ i }: { i: number }) {
             to="/research"
             label="Explore our research"
           />
-        </>
-      )}
-      {i === 0 && (
-        <>
           <Purpose />
           <Subjects />
         </>
       )}
       {i === 2 && <Research />}
       {i === 3 && <TechIndex />}
-      {d && <Technology i={i} />}
       {i === 8 && (
         <section className="wrap pad grid gap-5">
           {team.map(({ name, role, bio }, j) => (

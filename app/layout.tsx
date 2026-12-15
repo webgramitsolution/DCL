@@ -1,5 +1,7 @@
+import { MobileSocial } from "./social";
 import "@fontsource-variable/manrope/index.css";
 import "./style.css";
+import "./device.css";
 import Link from "next/link";
 import { Header, Logo } from "./ui";
 import { base } from "./meta";
@@ -15,8 +17,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header />
         {children}
         <footer>
-          <div className="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <Logo />
+          <div className="wrap grid gap-8 grid-cols-4">
+            <div className="footer-brand">
+              <Logo />
+              <MobileSocial
+                origin={base}
+                linkedin={process.env.DCL_LINKEDIN_URL}
+                twitter={process.env.DCL_TWITTER_URL}
+              />
+            </div>
             {[
               ["Explore", 0, 1, 2, 8],
               ["Technologies", 4, 5, 6, 7],

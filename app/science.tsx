@@ -44,9 +44,9 @@ const devices = [Orbit, Waves, Droplet, Bird];
 const names = ["Gravisolutions", "Fluidics", "Blood Storage", "Avian"];
 const titles = [
   "Simulating Microgravity for Life Sciences",
-  "Understanding the Science of Flow",
-  "Studying Red Blood Cell Preservation",
-  "Real-Time Avian Embryo Monitoring",
+  "Understanding Life Through the Science of Flow.",
+  "Rethinking Blood Preservation.",
+  "Real-Time Monitoring of Avian Embryonic Development.",
 ];
 const art = [
   "/research-orbit.webp",
@@ -213,14 +213,14 @@ export function Research() {
       <Tabs />
       <Focus
         tag="Our research focus"
-        title="Studying Life Under Physical Forces"
-        body="DCL studies how gravity and flow influence living systems. Our 3D clinostat changes a sample’s orientation relative to gravity. Our parallel plate flow chamber lets researchers vary the shear stress on a layer of cells."
+        title="Using Physical Forces for Breakthroughs in Biotechnology."
+        body="At DCL, we study how gravity, fluid flow and other physical forces influence living systems. Our research explores what these forces mean for cell culture, tissue engineering, drug discovery and blood preservation."
       />
       <Feature
         n={-1}
         label="Featured research"
         title="Microgravity Research"
-        body="How do cells associate in three dimensions? Explore how simulated microgravity helps researchers study cell culture and tissue development."
+        body="Studying how simulated microgravity affects cells, tissues and the way cells come together in three dimensions."
         href={fieldUrl(0)}
         action="Explore microgravity"
       />
@@ -314,11 +314,11 @@ export function TopicPage({ n }: { n: number }) {
     </main>
   );
 }
-function Strip({ labels }: { labels: readonly string[] }) {
+function Strip({ labels, advantage=false }: { labels: readonly string[]; advantage?:boolean }) {
   return (
     <div className="s-strip">
       {labels.map((label, j) => {
-        const Icon = [Microscope, FlaskConical, Network, Layers, Target, Leaf][
+        const Icon = advantage ? [Microscope,Layers,Leaf,Target][j] : [Microscope, FlaskConical, Network, Layers, Target, Leaf][
           j
         ];
         return (
@@ -337,7 +337,7 @@ export function TechIndex() {
       <Focus
         tag="Technology overview"
         title="From Physical Forces to Biotechnology Solutions"
-        body="DCL builds devices that change physical conditions or record how they vary over time. Our clinostat changes a sample’s orientation, while the flow chamber varies shear stress. We also study red blood cell storage and monitor four physical signals during avian development."
+        body="DCL develops bioengineering technologies based on original research in microgravity, fluid dynamics, blood preservation and avian embryology."
       />
       <div className="wrap tech-list">
         {platforms.map((i, j) => {
@@ -354,7 +354,7 @@ export function TechIndex() {
               <div>
                 <small>{pages[i][1]}</small>
                 <h2>{titles[j]}</h2>
-                <p>{pages[i][3]}</p>
+                <p>{["A 3D clinostat simulates microgravity on the laboratory table at approximately 10⁻³ g, averaged over time.","Study how fluid shear stress affects cells lining blood vessels.","Explore storage lesions and the quality and shelf life of stored red blood cells.","Track heartbeat, oxygen, H₂S and eggshell temperature during avian development."][j]}</p>
                 <span className="btn white">
                   Explore {names[j]} <ArrowRight size={16} />
                 </span>
@@ -365,263 +365,16 @@ export function TechIndex() {
       </div>
       <div className="wrap s-advantage">
         <div>
-          <small>The DCL approach</small>
+          <small>The DCL advantage</small>
           <h2>Why Our Technologies Matter</h2>
         </div>
-        <Strip
+        <Strip advantage
           labels={[
-            "Original research",
-            "Physical forces",
-            "Biodevice design",
-            "Research applications",
+            "Research-driven development", "Non-chemical approach", "Sustainable biotechnology", "Real-world applications",
           ]}
         />
       </div>
       <Partner i={3} />
-    </div>
-  );
-}
-const areas = [
-  [
-    "Atherosclerosis research",
-    "Aneurysm studies",
-    "Endothelial cell research",
-    "Vascular remodelling",
-  ],
-  [
-    "Red cell integrity",
-    "Biochemical changes",
-    "Cell quality",
-    "Preservation strategies",
-  ],
-  ["Heartbeat", "Oxygen levels", "Hydrogen sulphide", "Eggshell temperature"],
-];
-const signals = [
-  "Tracking changes in embryonic heart activity.",
-  "Following oxygen levels during development.",
-  "Monitoring H₂S levels alongside other signals.",
-  "Recording temperature at the shell surface.",
-];
-function AreaCards({ i }: { i: number }) {
-  return (
-    <div className="area-cards">
-      {areas[i - 5].map((title, j) => {
-        const Icon = (
-          i === 7
-            ? [HeartPulse, Wind, FlaskConical, Thermometer]
-            : [Activity, Droplet, Network, Scan]
-        )[j];
-        return (
-          <article key={title}>
-            <div
-              style={{
-                backgroundPosition:
-                  "center " + (((i - 5) * 4 + j) * 100) / 11 + "%",
-              }}
-            />
-            <section>
-              <Icon />
-              <h3>{title}</h3>
-              {i === 7 && <p>{signals[j]}</p>}
-            </section>
-          </article>
-        );
-      })}
-    </div>
-  );
-}
-const specs = [
-  [
-    ["Device", "Two-axis 3D clinostat"],
-    ["Principle", "Simulated microgravity through controlled rotation"],
-    ["DCL reported value", "Approximately 10⁻³ g at the centre, time-averaged"],
-    ["Applications", "Cell culture and tissue engineering"],
-  ],
-  [
-    ["System", "Parallel plate flow chamber"],
-    ["Physical force", "Fluid shear stress"],
-    ["Sample", "A single layer of cells"],
-    ["Research focus", "Endothelial response and vascular biology"],
-  ],
-  [
-    ["Material", "Donated red blood cells"],
-    ["Focus", "Physical damage and biochemical changes"],
-    ["Research goal", "Preserve cell quality during storage"],
-    ["Design priorities", "Affordability and practical use in blood banks"],
-  ],
-  [
-    ["Model", "Developing avian embryo"],
-    ["Measurements", "Heartbeat, oxygen, H₂S and eggshell temperature"],
-    ["Data", "Four simultaneous signals"],
-    ["Applications", "Embryology and poultry research"],
-  ],
-];
-export function Technology({ i }: { i: number }) {
-  const j = i - 4,
-    d = details[j];
-  return (
-    <div className="science">
-      <Focus
-        tag={i === 6 ? "The need" : "About " + pages[i][1]}
-        title={
-          [
-            "A Platform for Microgravity Research",
-            "A Dedicated Platform for Flow-Based Research",
-            "Understanding Blood Storage",
-            "Real-Time Insights into Embryonic Development",
-          ][j]
-        }
-        body={d[1]}
-      />
-      {i !== 4 && (
-        <Feature
-          n={i - 5}
-          label={["", "Key technology", "Our approach", "Our technology"][j]}
-          title={d[2]}
-          body={d[3]}
-          href="#technical"
-          action={
-            i === 6 ? "Explore research priorities" : "View technical details"
-          }
-        />
-      )}
-      <section id="model" className="topic-panel">
-        <div className="wrap">
-          <Model i={i} />
-          <div>
-            <small>
-              {i === 4 ? "How it works" : "Interactive illustration"}
-            </small>
-            <h2>{i === 4 ? d[2] : d[6]}</h2>
-            <p>{i === 4 ? d[3] : d[7]}</p>
-          </div>
-        </div>
-      </section>
-      {i === 4 && (
-        <section className="wrap s-block">
-          <small>Microgravity research</small>
-          <h2>{d[6]}</h2>
-          <p>{d[7]}</p>
-          <Strip
-            labels={[
-              "3D cell culture",
-              "Cell association",
-              "Nutrient exchange",
-              "Waste removal",
-              "Cell environments",
-              "Tissue development",
-            ]}
-          />
-        </section>
-      )}
-      {i === 5 && (
-        <section className="wrap flow-science">
-          <div>
-            <small>Understanding the science</small>
-            <h2>How Fluid Shear Stress Influences Life</h2>
-            <Photo n={5} />
-          </div>
-          <dl>
-            {[
-              [
-                "Fluid shear stress",
-                "The tangential force exerted by moving fluid on a surface.",
-              ],
-              [
-                "Vascular remodelling",
-                "Changes in the structure of blood vessels over time.",
-              ],
-              [
-                "Endothelial response",
-                "How cells lining a vessel respond to changing flow.",
-              ],
-            ].map(([q, a]) => (
-              <div key={q}>
-                <dt>{q}</dt>
-                <dd>{a}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-      {i === 6 && (
-        <div className="wrap">
-          <Strip labels={d[5]} />
-        </div>
-      )}
-      <section className="wrap s-block" id="applications">
-        <small>
-          {i === 7 ? "Key monitoring parameters" : "Research applications"}
-        </small>
-        <h2>
-          {
-            [
-              "Applications in Life Sciences",
-              "Vascular and Cellular Research",
-              "Research into Red Cell Preservation",
-              "Four Measurements of Embryonic Development",
-            ][j]
-          }
-        </h2>
-        {i === 4 ? (
-          <Fields ids={[3, 1, 2, 7, 4, 8]} compact />
-        ) : (
-          <AreaCards i={i} />
-        )}
-      </section>
-      {i === 7 && (
-        <div className="wrap">
-          <Strip
-            labels={[
-              "Poultry research",
-              "Embryology",
-              "Growth and development",
-              "Hatching quality",
-              "Livestock research",
-            ]}
-          />
-        </div>
-      )}
-      <section className="wrap tech-spec" id="technical">
-        {i === 7 ? <Photo n={3} /> : <div className="spec-image" />}
-        <div>
-          <small>
-            {i === 6 ? "Research priorities" : "Technical overview"}
-          </small>
-          <dl>
-            {specs[j].map(([key, value], idx) => {
-              const Icon = [Settings, Orbit, Activity, Layers][idx];
-              return (
-                <div key={key}>
-                  <dt>
-                    <Icon />
-                    {key}
-                  </dt>
-                  <dd>{value}</dd>
-                </div>
-              );
-            })}
-          </dl>
-        </div>
-      </section>
-      {i === 6 && (
-        <section className="wrap s-advantage">
-          <h2>Goals for Blood Storage Research</h2>
-          <ul>
-            {[
-              "Understand changes in stored cells",
-              "Maintain red blood cell quality",
-              "Investigate ways to extend shelf life",
-            ].map((x) => (
-              <li key={x}>
-                <Check size={18} />
-                {x}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      <Partner i={i} />
     </div>
   );
 }

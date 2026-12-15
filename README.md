@@ -15,3 +15,5 @@ Run npm ci and set SITE_URL=http://localhost:3000 in .env.local before npm run d
 ## Launch review
 
 Portraits, equipment illustrations and branding are concepts pending approval. Confirm biographies and privacy information before public launch. The interactive models are conceptual illustrations.
+
+Mobile footer links use DCL_LINKEDIN_URL and DCL_TWITTER_URL. Set verified full profile URLs before building. Each missing URL defaults to a share dialog for the current page on SITE_URL.

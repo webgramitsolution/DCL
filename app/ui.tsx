@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { fields, fieldUrl, researchNav } from "./fields";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -38,7 +37,9 @@ export function Header() {
         <div className="relative flex items-center" key={i}>
           <Link
             aria-current={
-              path === url(i) || (i === 2 && path.startsWith("/research/"))
+              path === url(i) ||
+              (i === 3 && platforms.some((n) => url(n) === path)) ||
+              (i === 2 && path.startsWith("/research/"))
                 ? "page"
                 : undefined
             }
@@ -46,32 +47,21 @@ export function Header() {
           >
             {pages[i][1]}
           </Link>
-          {i < 4 && (
+          {(i === 1 || i === 3) && (
             <details name="navigation">
               <summary aria-label={"More " + pages[i][1]}>
                 <ChevronDown size={16} />
               </summary>
-              <aside className={i === 2 ? "research-menu" : undefined}>
-                {(i === 1 ? [1, 8] : i === 2 ? [2] : platforms).map((n) => (
-                  <Link key={n} href={url(n)}>
-                    {i === 2 ? "Research Overview" : pages[n][1]}
+              <aside>
+                {(i === 1 ? [1, 8] : platforms).map((n) => (
+                  <Link
+                    key={n}
+                    aria-current={path === url(n) ? "page" : undefined}
+                    href={url(n)}
+                  >
+                    {pages[n][1]}
                   </Link>
                 ))}
-                {i === 2 &&
-                  researchNav.map((j) => (
-                    <Link
-                      key={j}
-                      href={fieldUrl(j)}
-                      aria-current={path === fieldUrl(j) ? "page" : undefined}
-                    >
-                      {fields[j][1]}
-                    </Link>
-                  ))}
-                {i === 2 && (
-                  <Link href="/contact?type=collaboration#form">
-                    Collaborate
-                  </Link>
-                )}
               </aside>
             </details>
           )}
@@ -161,8 +151,8 @@ const homeCopy = [
   [
     "Engineering the Forces",
     "That Shape Life.",
-    "We build devices to study how",
-    "gravity and flow affect cells.",
+    "We turn original research into",
+    "tools for studying living cells.",
   ],
   [
     "How Cells Respond",
