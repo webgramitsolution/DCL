@@ -5,6 +5,7 @@
   --ink: #041433;
   --navy: #00172e;
   --blue: #073e90;
+  --page-margin: max(16px, 3.5%, 50% - 960px);
   --ice: #f0f6fb;
 }
 body {
@@ -15,7 +16,7 @@ body {
   color: var(--ink);
 }
 .wrap {
-  width: min(89%, 1390px);
+  width: calc(100% - 2 * var(--page-margin));
   margin: auto;
 }
 header {
@@ -854,7 +855,6 @@ footer > .grid {
     line-height: 1.42;
   }
   :is(.landing,.inner) .platforms {
-    width: 93%;
     grid-template-columns: 1fr;
     gap: 13px;
     padding-bottom: 24px;
@@ -945,12 +945,11 @@ footer > .grid {
     padding: 12px 18px;
   }
   :is(.landing,.inner) .purpose {
-    width: 92%;
     gap: 10px;
     padding: 28px 0 20px;
   }
   :is(.landing,.inner) .purpose > div:first-child {
-    padding: 0 3% 7px;
+    padding: 0 0 7px;
   }
   :is(.landing,.inner) .purpose > div + div {
     background: linear-gradient(110deg, #f7fafe, #edf3f8);
@@ -981,11 +980,7 @@ footer > .grid {
     background: white;
   }
   :is(.landing,.inner) .subjects .wrap {
-    width: 92%;
     padding: 8px 0 25px;
-  }
-  :is(.landing,.inner) .subjects :is(small, h2) {
-    margin-left: 3%;
   }
   :is(.landing,.inner) .subjects .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1323,7 +1318,6 @@ main .subjects .wrap .grid {
 @media(max-width:760px){
 .science h2{font-size:clamp(24px,6.3vw,32px)}
 .science small{font-size:10px}
-.science .wrap{width:90%}
 .science p{font-size:15px}
 .s-focus,.topic-panel>.wrap,.s-advantage,.tech-spec,.flow-science{grid-template-columns:100%;gap:17px}
 .s-focus>p{padding:0;border:none}
